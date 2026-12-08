@@ -14,6 +14,8 @@ export function createFooter(ctx: AppContext): Readonly<{ root: HTMLElement, des
   const titleId = 'qqbot-footer-title'
   const output = el('pre', { class: 'qqbot-output' })
   output.hidden = true
+  const dirty = el('p', { class: 'qqbot-dirty', role: 'status' })
+  dirty.hidden = true
   const live = el('p', { class: 'qqbot-live', role: 'status', 'aria-live': 'polite' })
 
   const make = (variant: 'primary' | 'secondary' | 'ghost', onClick: () => void): HTMLButtonElement => {
@@ -40,6 +42,7 @@ export function createFooter(ctx: AppContext): Readonly<{ root: HTMLElement, des
       el('h3', { class: 'qqbot-card__title', id: titleId }, ctx.t('footer.title')),
       el('p', { class: 'qqbot-card__hint' }, ctx.t('footer.hint'))
     ),
+    dirty,
     el(
       'div',
       { class: 'qqbot-footer__row' },
@@ -49,6 +52,12 @@ export function createFooter(ctx: AppContext): Readonly<{ root: HTMLElement, des
     output,
     live
   )
+
+  const paintDirty = () => {
+    const unsaved = ctx.isDirty()
+    dirty.hidden = !unsaved
+    dirty.textContent = unsaved ? ctx.t('footer.unsaved') : ''
+  }
 
   const paint = () => {
     saveButton.disabled = busy !== null
@@ -171,6 +180,8 @@ export function createFooter(ctx: AppContext): Readonly<{ root: HTMLElement, des
     }
   }
 
+  ctx.onDirtyChange(paintDirty)
+  paintDirty()
   paint()
 
   return {

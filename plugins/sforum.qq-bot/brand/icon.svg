@@ -1,21 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- SForum QQ Bot brand icon: dialogue bridge on a dark tile -->
+  <!-- SForum official outline-bubble language + a QQ-side bubble; gradient #2671ED->#1F6BEC -->
   <defs>
-    <linearGradient id="qqTile" x1="0" y1="0" x2="0.65" y2="1">
-      <stop offset="0" stop-color="#1AC3F5"/>
-      <stop offset="1" stop-color="#0B8CD6"/>
+    <linearGradient id="sfb" x1="116" y1="33" x2="553" y2="471" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2671ED"/>
+      <stop offset=".35" stop-color="#246FEC"/>
+      <stop offset="1" stop-color="#1F6BEC"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#qqTile)"/>
-  <g id="qq-mark">
-    <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="288" y="96" width="156" height="118" rx="30" stroke-opacity="0.45" stroke-width="15"/>
-      <path d="M322 138H410M322 170H376" stroke-opacity="0.45" stroke-width="12"/>
-    </g>
-    <path fill="#FFFFFF" d="M144 190H304A72 72 0 0 1 376 262V306A72 72 0 0 1 304 378H216L146 436L144 378A72 72 0 0 1 72 306V262A72 72 0 0 1 144 190Z"/>
-    <path fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="16" d="M226 190V138"/>
-    <circle cx="226" cy="122" r="16" fill="#FFFFFF"/>
-    <circle cx="170" cy="268" r="21" fill="#0B8CD6"/>
-    <circle cx="282" cy="268" r="21" fill="#0B8CD6"/>
-    <path fill="none" stroke="#0B8CD6" stroke-linecap="round" stroke-width="18" d="M186 320Q226 350 266 320"/>
+  <rect width="512" height="512" rx="112" fill="#0A1224"/>
+  <!-- primary bubble: forum side, official outline language (open bottom + tail + dot) -->
+  <g fill="none" stroke="url(#sfb)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="40" d="M 118 250 C 96 245 70 223 70 196 V 135 C 70 107 93 80 122 80 H 278 C 307 80 330 107 330 136 V 194 C 330 213 320 230 305 239"/>
+    <path stroke-width="41" d="M 128 314 L 184 252 H 206"/>
+    <!-- secondary bubble: QQ side, tail pointing back at the primary bubble -->
+    <path stroke-width="24" d="M 322 324 L 292 299"/>
+    <rect x="322" y="300" width="126" height="90" rx="30" stroke-width="24"/>
   </g>
+  <!-- bridge dot on the primary tail, ellipsis dots inside the QQ bubble -->
+  <circle cx="244" cy="270" r="13" fill="url(#sfb)"/>
+  <circle cx="352" cy="345" r="9" fill="url(#sfb)"/>
+  <circle cx="384" cy="345" r="9" fill="url(#sfb)"/>
+  <circle cx="416" cy="345" r="9" fill="url(#sfb)"/>
 </svg>

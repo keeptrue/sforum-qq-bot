@@ -222,13 +222,15 @@ func (d *Dispatcher) deliverOne(job DeliveryJob, group string) {
 				GroupID: maskGroupID(group), TopicTitle: job.TopicTitle,
 				OK: false, Reason: adminReason(err), Truncated: job.Truncated,
 			})
-			d.log.Warnf("qq-bot: 推送到群 %s 失败：%s", maskGroupID(group), adminReason(err))
+			// 日志保留 QQError.Error() 的 Detail（平台 message / trace_id），
+			// 投递记录与管理员文案仍用单行脱敏的 adminReason。
+			d.log.Warnf("qq-bot: 推送到群 %s 失败：%s", maskGroupID(group), err.Error())
 			return
 		}
 		// 瞬时错误：指数退避 1s / 4s / …，最多 max_retries 次重试。
 		delay := d.backoff(attempt)
 		d.log.Warnf("qq-bot: 推送到群 %s 遇到瞬时错误，%s 后重试（第 %d 次）：%s",
-			maskGroupID(group), delay, attempt+1, adminReason(err))
+			maskGroupID(group), delay, attempt+1, err.Error())
 		if !d.sleep(context.Background(), delay) {
 			return
 		}

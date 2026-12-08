@@ -106,7 +106,8 @@
 三张图**由本仓库自行绘制并导出**，不走宿主 `SForum/scripts/brand/` 下的生成器模板：
 那套模板把主色写死为 SForum 主蓝 `#2671ed`（`BRAND_START`），且
 `SForum/scripts/brand/spec.json` 里没有 `sforum.qq-bot` 条目（`grep -c 'qq-bot'` → 0），
-照走会用主蓝覆盖本插件的 QQ 蓝。矢量源是 `brand/icon.svg` 与
+照走会以单色主蓝平铺整图，盖掉本插件对齐 SForum 官方 logo 的渐变线描对话桥
+（`#2671ED → #1F6BEC`）。矢量源是 `brand/icon.svg` 与
 `docs/brand/social-preview.svg`，导出命令见 `plugins/sforum.qq-bot/README.md`
 的「重新导出」段（headless chrome 截图 + Pillow 压缩）。
 

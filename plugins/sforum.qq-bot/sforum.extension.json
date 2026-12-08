@@ -138,7 +138,7 @@
     "name": "SForum"
   },
   "backend": {
-    "digest": "904b5c2805abfb184c4405439dd0cbed437d518f27ae70dda9e0c67071809f2f",
+    "digest": "996e12564c066488f9df52dfeb114541731e5b86ba7353531508efc5323120a2",
     "entry": "backend/plugin",
     "hostApiVersion": "sforum.host@2",
     "protocolVersion": 2,
@@ -185,7 +185,7 @@
   "openapi": [
     {
       "contractVersion": "sforum.qq-bot.openapi.routes@1",
-      "digest": "d7cae4b54bbf14ed8bd7a792fa0e209a91c746319078ae6354e6ef064b07f6af",
+      "digest": "1c41687964f9d41ab7c26325e8c00586dbb0d7218c43c45636d45092e7795f7e",
       "id": "sforum.qq-bot.openapi.routes",
       "namespace": "sforum.qq-bot",
       "path": "openapi/routes.yaml"
@@ -193,7 +193,7 @@
   ],
   "packageFiles": [
     {
-      "digest": "904b5c2805abfb184c4405439dd0cbed437d518f27ae70dda9e0c67071809f2f",
+      "digest": "996e12564c066488f9df52dfeb114541731e5b86ba7353531508efc5323120a2",
       "id": "sforum.qq-bot.file.backend",
       "kind": "executable",
       "path": "backend/plugin"
@@ -311,19 +311,19 @@
       "version": "1"
     },
     {
-      "digest": "d7cae4b54bbf14ed8bd7a792fa0e209a91c746319078ae6354e6ef064b07f6af",
+      "digest": "1c41687964f9d41ab7c26325e8c00586dbb0d7218c43c45636d45092e7795f7e",
       "id": "sforum.qq-bot.file.openapi",
       "kind": "openapi",
       "path": "openapi/routes.yaml"
     },
     {
-      "digest": "2db0e27e9f2cc2c0ac5ef8ec267097691dd64c9f8fe559faf706838f31160175",
+      "digest": "fc5117f51f7d679c9ee8957fa238b509584d53eb828865707cd05cbb4e95c56a",
       "id": "sforum.qq-bot.file.settings_entry",
       "kind": "frontend",
       "path": "frontend/admin/dist/settings.mjs"
     },
     {
-      "digest": "be1e910f91a783d010096fed7357be181ca0d304eb2dfdd53272cdd9c055712f",
+      "digest": "c215ac924aa20e7e3c12eb66bb218f267553249c7083937304009a4fc7dd6834",
       "id": "sforum.qq-bot.file.settings_style",
       "kind": "asset",
       "path": "frontend/admin/dist/settings.css"
@@ -475,5 +475,5 @@
   "sforumVersion": "\u003e=0.1.0",
   "type": "plugin",
   "url": "https://github.com/keeptrue/sforum-qq-bot",
-  "version": "0.4.2"
+  "version": "0.4.3"
 }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -202,6 +203,7 @@ func TestQQClientErrorTranslation(t *testing.T) {
 		{"主动消息频控", 40034100, http.StatusOK, "超出频控", true},
 		{"时段限制", 304022, http.StatusOK, "该时段不允许推送", false},
 		{"主动消息受限", 40034128, http.StatusOK, "主动消息受限", false},
+		{"主动消息无权限", 40034105, http.StatusOK, "主动推送消息", false},
 		{"异步审核", 304023, http.StatusOK, "主动消息受限", false},
 		{"白名单接口", 11253, http.StatusOK, "平台白名单", false},
 		{"消息过长", 40054007, http.StatusOK, "消息过长", false},
@@ -233,6 +235,89 @@ func TestQQClientErrorTranslation(t *testing.T) {
 				t.Fatalf("可重试分类不对：want %t got %t", testCase.transient, transientError(err))
 			}
 		})
+	}
+}
+
+// sendOnce 曾用 traceDetail 无条件覆写 errorForCode 写好的 Detail，把平台原始
+// message 丢掉。未知错误码同时带 message 与 trace_id 时，两者都必须保留。
+func TestSendOnceKeepsPlatformMessageAndTrace(t *testing.T) {
+	cases := []struct {
+		name    string
+		message string
+		traceID string
+		want    []string
+		absent  []string
+	}{
+		{
+			name: "message 与 trace 同时保留", message: "platform says no", traceID: "trace-xyz",
+			want: []string{"platform says no", "trace_id trace-xyz"},
+		},
+		{
+			name: "只有 message", message: "platform says no",
+			want: []string{"platform says no"}, absent: []string{"trace_id"},
+		},
+		{
+			name: "只有 trace", traceID: "trace-xyz",
+			want: []string{"trace_id trace-xyz"},
+		},
+		{
+			name: "换行压成空格", message: "first line\nsecond line\r\nthird", traceID: "trace-xyz",
+			want: []string{"first line second line third"}, absent: []string{"\n", "\r"},
+		},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			client := newTestQQClient(t, http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+				if request.URL.Path == tokenPath {
+					writeJSON(t, writer, http.StatusOK, map[string]any{"access_token": "tok", "expires_in": 7200})
+					return
+				}
+				writeJSON(t, writer, http.StatusOK, map[string]any{
+					"err_code": 999999, "message": testCase.message, "trace_id": testCase.traceID,
+				})
+			}))
+
+			_, err := client.SendGroupMessage(t.Context(), "GROUP_A", "hello", messageFormatText)
+			if err == nil {
+				t.Fatal("未知错误码应返回错误")
+			}
+			var qqError *QQError
+			if !errors.As(err, &qqError) {
+				t.Fatalf("应返回 *QQError，得到 %T", err)
+			}
+			for _, want := range testCase.want {
+				if !strings.Contains(qqError.Detail, want) {
+					t.Fatalf("Detail 丢了 %q：%q", want, qqError.Detail)
+				}
+				if !strings.Contains(err.Error(), want) {
+					t.Fatalf("Error() 丢了 %q：%q", want, err.Error())
+				}
+			}
+			for _, absent := range testCase.absent {
+				if strings.Contains(qqError.Detail, absent) {
+					t.Fatalf("Detail 不该出现 %q：%q", absent, qqError.Detail)
+				}
+			}
+		})
+	}
+}
+
+// 单个细节片段超过 200 字符时截断，且截断后仍是合法 UTF-8。
+func TestJoinErrorDetailTruncatesLongParts(t *testing.T) {
+	long := strings.Repeat("字", maxErrorDetailRunes+50)
+	detail := joinErrorDetail("first\nsecond", long)
+	if strings.ContainsAny(detail, "\r\n") {
+		t.Fatalf("细节里不该残留换行：%q", detail)
+	}
+	parts := strings.Split(detail, "；")
+	if len(parts) != 2 {
+		t.Fatalf("应保留两个片段，得到 %q", detail)
+	}
+	if runes := []rune(parts[1]); len(runes) > maxErrorDetailRunes {
+		t.Fatalf("长片段应截断到 %d 字符，实际 %d", maxErrorDetailRunes, len(runes))
+	}
+	if !strings.HasSuffix(parts[1], "…") {
+		t.Fatalf("截断片段应带省略号：%q", parts[1])
 	}
 }
 

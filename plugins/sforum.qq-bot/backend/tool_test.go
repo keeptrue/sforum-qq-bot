@@ -1,6 +1,8 @@
 package main
 
 import (
+	"context"
+	"net/http"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -37,6 +39,35 @@ func TestClampTextKeepsShortAndUnlimited(t *testing.T) {
 	// 预算连省略号都装不下：只切正文，仍然不超预算。
 	if got := clampText(long, 4); len(got) > 4 || !utf8.ValidString(got) {
 		t.Fatalf("极小预算也应安全：%q（%d 字节）", got, len(got))
+	}
+}
+
+// 测试推送失败时必须回显脱敏后的目标群，管理员才能确认实际发向哪个群。
+func TestTestPushHandlerFailureNamesGroup(t *testing.T) {
+	client := newTestQQClient(t, http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.URL.Path == tokenPath {
+			writeJSON(t, writer, http.StatusOK, map[string]any{"access_token": "tok", "expires_in": 7200})
+			return
+		}
+		writeJSON(t, writer, http.StatusOK, map[string]any{
+			"err_code": 40034105, "message": "no permission", "trace_id": "trace-1",
+		})
+	}))
+	instance := newRouteTestPlugin(t, testConfig(), nil)
+	instance.client = client
+
+	result, err := instance.testPushHandler(context.Background(), &pluginv2.AIToolCall{Arguments: "{}"})
+	if err != nil {
+		t.Fatalf("测试推送不该返回 Go error：%v", err)
+	}
+	if result == nil || !result.IsError {
+		t.Fatalf("发送失败应标记 IsError：%+v", result)
+	}
+	if want := "发送到群 " + maskGroupID("GROUP_A") + " 失败"; !strings.Contains(result.Content, want) {
+		t.Fatalf("失败文案缺少 %q：%q", want, result.Content)
+	}
+	if !strings.Contains(result.Content, "主动推送消息") {
+		t.Fatalf("失败文案应翻译 40034105：%q", result.Content)
 	}
 }
 

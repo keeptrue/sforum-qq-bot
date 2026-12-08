@@ -78,9 +78,10 @@ export function createApp(bridge: AdminMicroFrontendBridgeV1): SettingsApp {
   const itemList = (bridge.settings.items ?? []) as readonly SettingItem[]
   const items = new Map<string, SettingItem>()
   const draft: Record<string, string> = {}
-  // The saved baseline the preview compares against. Seeded from the payload
-  // the host sent (item.value is the stored value) and refreshed after
-  // save/reset — see AppContext.savedValues for why values() cannot do this.
+  // The saved baseline the dirty indicator and the preview compare against.
+  // Seeded from the payload the host sent (item.value is the stored value) and
+  // refreshed after save/reset — see AppContext.savedValues for why values()
+  // cannot be the template baseline.
   const savedValues: Record<string, string> = {}
   for (const item of itemList) {
     items.set(item.key, item)
@@ -108,11 +109,25 @@ export function createApp(bridge: AdminMicroFrontendBridgeV1): SettingsApp {
   const inputListeners = new Map<string, Set<() => void>>()
   const secretListeners = new Set<() => void>()
   const savedListeners = new Set<() => void>()
+  const dirtyListeners = new Set<() => void>()
+
+  const isDirty = (): boolean => {
+    for (const key of Object.keys(draft)) {
+      if ((draft[key] ?? '') !== (savedValues[key] ?? '')) return true
+    }
+    return false
+  }
+
+  const notifyDirty = () => {
+    for (const listener of dirtyListeners) listener()
+  }
 
   const notifyInput = (key: string) => {
     const listeners = inputListeners.get(key)
-    if (!listeners) return
-    for (const listener of listeners) listener()
+    if (listeners) {
+      for (const listener of listeners) listener()
+    }
+    notifyDirty()
   }
 
   const writeControl = (control: FieldControl, value: string) => {
@@ -151,6 +166,9 @@ export function createApp(bridge: AdminMicroFrontendBridgeV1): SettingsApp {
     },
     toast: (kind, title, description) => bridge.toast({ kind, title, description }),
     getValue: key => draft[key] ?? '',
+    isDirty,
+    onDirtyChange: listener => { dirtyListeners.add(listener) },
+    notifyDirty,
     setValue: (key, value, syncControl = true) => {
       draft[key] = value
       // The host persists its own draft (formValues), so every programmatic
@@ -158,6 +176,10 @@ export function createApp(bridge: AdminMicroFrontendBridgeV1): SettingsApp {
       bridge.settings.updateValue(key, value)
       const control = controls.get(key)
       if (syncControl && control) writeControl(control, value)
+      // Programmatic writes (bind write-back, groups-card ticks) must move the
+      // dirty indicator too. syncBoxes only reads the draft, so this cannot
+      // loop back into another setValue.
+      notifyInput(key)
     },
     registerControl: (key, control, read) => {
       controls.set(key, control)
@@ -185,18 +207,31 @@ export function createApp(bridge: AdminMicroFrontendBridgeV1): SettingsApp {
       let previewDirty = false
       for (const key of Object.keys(draft)) {
         const next = values[key]
-        if (typeof next !== 'string' || next === draft[key]) continue
+        if (typeof next !== 'string') continue
+        if (PREVIEW_KEYS.includes(key)) {
+          if (next === draft[key]) continue
+          draft[key] = next
+          const control = controls.get(key)
+          if (control) writeControl(control, next)
+          previewDirty = true
+          continue
+        }
+        // Template keys deliberately keep savedSnapshot as their baseline (the
+        // host swallows save failures). For every other non-secret field the
+        // host form state after a save/reset is the best persisted baseline we
+        // have. Secrets stay blank: on a failed save the host form may still
+        // hold the plaintext, and it must never become the baseline.
+        if (items.get(key)?.type !== 'secret') {
+          savedValues[key] = next
+        }
+        if (next === draft[key]) continue
         draft[key] = next
         const control = controls.get(key)
         if (control) writeControl(control, next)
-        if (PREVIEW_KEYS.includes(key)) previewDirty = true
       }
-      // The baseline deliberately does NOT move here: the host swallows save
-      // failures (no rejection), so "we asked to save" says nothing about what
-      // is stored. Listeners re-ask the saved preview, whose savedSnapshot is
-      // the server's own config — that is what moves the baseline.
       for (const listener of savedListeners) listener()
       if (previewDirty) notifyInput('message_template')
+      notifyDirty()
     },
     onSavedChange: listener => { savedListeners.add(listener) },
     markSecretSaved: () => {

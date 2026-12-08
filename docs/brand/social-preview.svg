@@ -24,6 +24,12 @@
       <stop offset="0" stop-color="#4D9BFF"/>
       <stop offset="1" stop-color="#2E7CF6"/>
     </linearGradient>
+    <!-- brand icon gradient, mapped from the 512 icon canvas (userSpaceOnUse inside the mark group) -->
+    <linearGradient id="bridgeGrad" x1="116" y1="33" x2="553" y2="471" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2671ED"/>
+      <stop offset=".35" stop-color="#246FEC"/>
+      <stop offset="1" stop-color="#1F6BEC"/>
+    </linearGradient>
   </defs>
 
   <rect width="1280" height="640" fill="url(#pageBg)"/>
@@ -43,17 +49,18 @@
 
   <rect x="852" y="156" width="292" height="328" rx="48" fill="url(#tileBg)" stroke="#FFFFFF" stroke-opacity="0.07"/>
 
-  <g transform="translate(834.4 148.2) scale(0.634)">
-    <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="288" y="96" width="156" height="118" rx="30" stroke-opacity="0.45" stroke-width="15"/>
-      <path d="M322 138H410M322 170H376" stroke-opacity="0.45" stroke-width="12"/>
+  <g transform="translate(838.7 167) scale(0.62)">
+    <!-- dialogue-bridge mark, geometry identical to brand/icon.svg (without the tile) -->
+    <g fill="none" stroke="url(#bridgeGrad)" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="40" d="M 118 250 C 96 245 70 223 70 196 V 135 C 70 107 93 80 122 80 H 278 C 307 80 330 107 330 136 V 194 C 330 213 320 230 305 239"/>
+      <path stroke-width="41" d="M 128 314 L 184 252 H 206"/>
+      <path stroke-width="24" d="M 322 324 L 292 299"/>
+      <rect x="322" y="300" width="126" height="90" rx="30" stroke-width="24"/>
     </g>
-    <path fill="#FFFFFF" d="M144 190H304A72 72 0 0 1 376 262V306A72 72 0 0 1 304 378H216L146 436L144 378A72 72 0 0 1 72 306V262A72 72 0 0 1 144 190Z"/>
-    <path fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="16" d="M226 190V138"/>
-    <circle cx="226" cy="122" r="16" fill="#FFFFFF"/>
-    <circle cx="170" cy="268" r="21" fill="#0B8CD6"/>
-    <circle cx="282" cy="268" r="21" fill="#0B8CD6"/>
-    <path fill="none" stroke="#0B8CD6" stroke-linecap="round" stroke-width="18" d="M186 320Q226 350 266 320"/>
+    <circle cx="244" cy="270" r="13" fill="url(#bridgeGrad)"/>
+    <circle cx="352" cy="345" r="9" fill="url(#bridgeGrad)"/>
+    <circle cx="384" cy="345" r="9" fill="url(#bridgeGrad)"/>
+    <circle cx="416" cy="345" r="9" fill="url(#bridgeGrad)"/>
   </g>
 
   <g transform="translate(88 556)">

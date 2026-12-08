@@ -950,6 +950,16 @@
   gap: 0.5rem;
 }
 
+.qqbot-dirty {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--sf-warning-500, #d97706) 38%, var(--qq-border));
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--sf-warning-500, #d97706) 8%, var(--qq-surface));
+  color: color-mix(in srgb, var(--sf-warning-500, #d97706) 78%, var(--qq-text));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .qqbot-output {
   padding: 0.7rem 0.8rem;
   max-height: 18rem;

@@ -467,7 +467,7 @@ func (g *Gateway) replyToMention(payload map[string]any) {
 	defer cancel()
 	if _, err := g.client.SendPassiveGroupMessage(ctx, groupOpenID, msgID, mentionReplyText, messageFormatText); err != nil {
 		// 回复失败只是少一句说明：群 ID 认领已经在前面完成，不能被它拖累。
-		g.log.Warnf("qq-bot: 群 %s 的 @ 回复失败：%s", maskGroupID(groupOpenID), adminReason(err))
+		g.log.Warnf("qq-bot: 群 %s 的 @ 回复失败：%s", maskGroupID(groupOpenID), err.Error())
 		return
 	}
 	g.log.Infof("qq-bot: 已在群 %s 回复一次 @（被动消息）", maskGroupID(groupOpenID))

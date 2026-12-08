@@ -378,7 +378,9 @@ func (c *QQClient) sendOnce(ctx context.Context, token, groupOpenID, content, fo
 	// 成败只认 err_code：平台在 200 里返回业务失败，也在 4xx 里给结构化错误。
 	if decoded.ErrCode != 0 {
 		qqError := errorForCode(decoded.ErrCode, decoded.Message, response.StatusCode)
-		qqError.Detail = traceDetail(decoded.TraceID)
+		// 平台的原始 message 与 trace_id 都要留下：此前 traceDetail 会无条件
+		// 覆写 errorForCode 在 default 分支写好的 Detail，排障时只剩 trace。
+		qqError.Detail = joinErrorDetail(qqError.Detail, decoded.Message, traceDetail(decoded.TraceID))
 		return SendResult{}, qqError
 	}
 	if response.StatusCode >= http.StatusInternalServerError {
@@ -557,6 +559,10 @@ func errorForCode(code int, message string, httpStatus int) *QQError {
 		// 同一个码两种语境都出现：主动推送受限（群主关了主动消息），或被动回复的
 		// 时间/次数用尽（同一条消息最多被回复 5 次）。文案同时说清两种可能。
 		qqError.Reason = "主动消息受限，或被动回复的时间/次数已用尽（群主关闭「主动推送消息」时也会出现）"
+	case 40034105:
+		// 真机换绑/切群后最常见的一类：群没给这个机器人开主动推送，或机器人本身
+		// 没开通群主动消息权限；群 ID 属于别的 Bot 时也会落到这个码。
+		qqError.Reason = "主动消息发送失败：群内尚未为该机器人开启「主动推送消息」，或机器人未开通群主动消息权限；请同时核对群 ID 是否属于当前机器人"
 	case 304023:
 		qqError.Reason = "主动消息受限：可能群主关闭了「主动推送消息」"
 	case 40054005:
@@ -615,6 +621,49 @@ func traceDetail(traceID string) string {
 		return ""
 	}
 	return "trace_id " + traceID
+}
+
+// maxErrorDetailRunes 是单个失败细节片段的长度上限：上游 message 可能是
+// 多行长文本，日志里只留足够定位的一段。
+const maxErrorDetailRunes = 200
+
+// sanitizeErrorDetailPart 把片段压成单行并截断：\r / \n 与连续空白折叠成
+// 一个空格，超过上限时保留前 199 个字符加省略号（含省略号共 200 字符）。
+func sanitizeErrorDetailPart(part string) string {
+	fields := strings.Fields(part)
+	if len(fields) == 0 {
+		return ""
+	}
+	part = strings.Join(fields, " ")
+	runes := []rune(part)
+	if len(runes) > maxErrorDetailRunes {
+		part = string(runes[:maxErrorDetailRunes-1]) + "…"
+	}
+	return part
+}
+
+// joinErrorDetail 合并失败细节：先压成单行并截断，空项跳过、重复项只留一次，
+// 非空项用中文分号连起来。平台 message 与 trace_id 同时存在时两者都进日志，
+// 任一为空时只保留非空项。调用方只传平台响应里的字段，不传请求体或凭据。
+func joinErrorDetail(parts ...string) string {
+	kept := make([]string, 0, len(parts))
+	for _, raw := range parts {
+		part := sanitizeErrorDetailPart(raw)
+		if part == "" {
+			continue
+		}
+		duplicate := false
+		for _, existing := range kept {
+			if existing == part {
+				duplicate = true
+				break
+			}
+		}
+		if !duplicate {
+			kept = append(kept, part)
+		}
+	}
+	return strings.Join(kept, "；")
 }
 
 // transientError 报告一次失败是否值得重试：网络错误、HTTP 5xx 与平台标记为瞬时的

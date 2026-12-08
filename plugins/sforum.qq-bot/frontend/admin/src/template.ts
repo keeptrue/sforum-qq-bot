@@ -279,7 +279,9 @@ function createPreview(ctx: AppContext) {
       const next = fieldText(snapshot[key])
       if (next !== null) ctx.savedValues[key] = next
     }
-    // The baseline just moved, so the dirty hint has to be recomputed.
+    // The baseline just moved, so both this card and the footer's dirty hint
+    // have to be recomputed.
+    ctx.notifyDirty()
     paint()
   }
 

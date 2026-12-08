@@ -187,6 +187,9 @@ export function createGroupsCard(ctx: AppContext): Readonly<{ root: HTMLElement,
       )
     })
     list.hidden = rows.length === 0
+    // The draft may have changed while the request was in flight (a save or a
+    // rebind), so derive the boxes again once the new rows are on screen.
+    syncBoxes()
   }
 
   const render = (response: GroupsListResponse) => {
@@ -220,8 +223,8 @@ export function createGroupsCard(ctx: AppContext): Readonly<{ root: HTMLElement,
     setStatus(ctx.t('groups.unavailable'))
   }
 
-  const load = async (): Promise<void> => {
-    if (loading || ctx.disposed) return
+  const load = async (force = false): Promise<void> => {
+    if ((!force && loading) || ctx.disposed) return
     loading = true
     const mine = ++sequence
     refresh.disabled = true
@@ -252,6 +255,9 @@ export function createGroupsCard(ctx: AppContext): Readonly<{ root: HTMLElement,
   refresh.addEventListener('click', () => { void load() })
   // Hand edits in the textarea move the checkboxes, not the other way round.
   ctx.onInput([GROUP_IDS_KEY], syncBoxes)
+  // A save/reset may switch to another bot; the recognized-group list belongs
+  // to the backend process, so re-ask it instead of leaving the old bot's rows.
+  ctx.onSavedChange(() => { void load(true) })
   void load()
 
   return {

@@ -29,6 +29,7 @@ const zhCN = {
   'bind.saving': '扫码成功，正在保存凭据…',
   'bind.bound': '已绑定并保存',
   'bind.boundId': '当前 AppID：{id}',
+  'bind.groupsCleared': '已切换机器人并清空原群 ID 列表，请在新群拉入或 @ 机器人后重新勾选并保存。',
   'bind.expired': '二维码已过期，请重新生成。',
   'bind.error': '绑定流程没有走通，请重试；也可以直接手动填写凭据。',
 
@@ -101,6 +102,7 @@ const zhCN = {
   'footer.statusBusy': '正在读取…',
   'footer.savedAt': '已提交保存 · {time}',
   'footer.resetDone': '已提交恢复默认 · {time}',
+  'footer.unsaved': '存在未保存修改：测试消息将按已保存配置发送，请先保存。',
   'footer.testOk': '测试消息已发出',
   'footer.testFail': '测试消息没有发出',
   'footer.statusOk': '状态已刷新',
@@ -151,6 +153,7 @@ const enUS: Record<MessageKey, string> = {
   'bind.saving': 'Scanned. Saving the credentials…',
   'bind.bound': 'Connected and saved',
   'bind.boundId': 'Current AppID: {id}',
+  'bind.groupsCleared': 'Switched to a different bot and cleared the old group ID list. Add the bot to the new group or mention it there, then tick the groups and save.',
   'bind.expired': 'The code expired. Generate a new one.',
   'bind.error': 'The connection flow did not go through. Try again, or enter the credentials by hand.',
 
@@ -223,6 +226,7 @@ const enUS: Record<MessageKey, string> = {
   'footer.statusBusy': 'Reading…',
   'footer.savedAt': 'Save submitted · {time}',
   'footer.resetDone': 'Restore submitted · {time}',
+  'footer.unsaved': 'There are unsaved changes: the test message uses the saved settings. Save first.',
   'footer.testOk': 'The test message went out',
   'footer.testFail': 'The test message did not go out',
   'footer.statusOk': 'Status refreshed',

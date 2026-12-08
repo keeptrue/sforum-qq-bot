@@ -158,7 +158,11 @@ func (p *plugin) testPushHandler(ctx context.Context, call *pluginv2.AIToolCall)
 	}
 	result, sendErr := p.client.SendGroupMessage(ctx, target, rendered.Text, config.MessageFormat)
 	if sendErr != nil {
-		fmt.Fprintf(&report, "发送失败：%s", adminReason(sendErr))
+		fmt.Fprintf(&report, "发送到群 %s 失败：%s", maskGroupID(target), adminReason(sendErr))
+		// 管理员文案保持单行脱敏；原始 message / trace_id 只进日志。
+		if p.log != nil {
+			p.log.Warnf("qq-bot: 测试推送发送到群 %s 失败：%s", maskGroupID(target), sendErr.Error())
+		}
 		return testPushFailure(report.String()), nil
 	}
 	fmt.Fprintf(&report, "已发送到群 %s（message id %s…）", maskGroupID(target), messageIDPrefix(result.MessageID))

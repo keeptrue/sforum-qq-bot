@@ -37,10 +37,21 @@ export type AppContext = {
    *
    * So the authority is the saved preview's `savedSnapshot` — the server's own
    * config, echoed back only for `source=saved`. `item.value` from the mount
-   * payload is merely the fallback until that first answer arrives. Only the
-   * preview card writes here.
+   * payload is merely the fallback until that first answer arrives. Template
+   * keys are written by the preview card from that snapshot; the other fields
+   * are moved by app.ts from the host form state after save/reset.
    */
   savedValues: Record<string, string>
+  /**
+   * Whether any form value differs from the persisted baseline. Template keys
+   * use `savedSnapshot` as their authority (see template.ts); the rest move
+   * with the host form state after save/reset.
+   */
+  isDirty: () => boolean
+  /** Fires whenever the dirty state may have changed. */
+  onDirtyChange: (listener: () => void) => void
+  /** Ask the dirty listeners to repaint after a component moves a baseline. */
+  notifyDirty: () => void
   disposed: boolean
   secretSaved: boolean
   item: (key: string) => SettingItem | undefined

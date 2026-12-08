@@ -1046,8 +1046,8 @@ func TestRouteTestPushSendFailure(t *testing.T) {
 	if values["ok"] != false {
 		t.Fatalf("发送失败应返回 ok:false：%v", values["ok"])
 	}
-	if message, _ := values["message"].(string); !strings.Contains(message, "发送失败：凭据无效") {
-		t.Fatalf("失败原因应可读：%q", message)
+	if message, _ := values["message"].(string); !strings.Contains(message, "发送到群 "+maskGroupID(instance.cfg.GroupIDs[0])+" 失败：凭据无效") {
+		t.Fatalf("失败原因应带脱敏群 ID 且可读：%q", message)
 	}
 }
 

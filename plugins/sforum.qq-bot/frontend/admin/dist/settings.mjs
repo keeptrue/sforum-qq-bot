@@ -59,7 +59,7 @@ function c(c) {
 		w !== void 0 && (window.clearInterval(w), w = void 0);
 	}, D = () => {
 		E(), w = window.setInterval(() => {
-			document.visibilityState === "visible" && A();
+			document.visibilityState === "visible" && j();
 		}, 3e4);
 	}, O = (t, n) => {
 		let r = () => u.replaceChildren(e("span", {
@@ -80,7 +80,7 @@ function c(c) {
 		i.addEventListener("error", r, { once: !0 }), u.append(i);
 	}, k = (e, r) => {
 		m.className = "qqbot-account__badge", r ? (m.textContent = c.t(t[e]), m.classList.add(n[e])) : (m.textContent = c.t("account.credentialsMissing"), m.classList.add("qqbot-account__badge--warn"));
-	}, ee = (e) => {
+	}, A = (e) => {
 		let t = a(e?.bot), n = a(e?.gateway), s = a(e?.groups), l = e?.credentialsConfigured === !0, p = r(t.name), m = t.available === !0, g = r(n.reason);
 		u.hidden = !m, d.hidden = !m, m && (d.textContent = p === "" ? c.t("account.noBot") : p, O(r(t.avatarUrl), p)), f.textContent = r(e?.appId), f.parentElement?.classList.toggle("is-empty", f.textContent === ""), k(o(n.state), l), h.textContent = g, h.hidden = g === "";
 		let b = i(s.recognized);
@@ -88,7 +88,7 @@ function c(c) {
 			recognized: b,
 			whitelisted: T
 		}), _.disabled = T === 0, _.classList.toggle("qqbot-account__meta--link", T > 0), T > 0 ? _.title = c.t("account.groupsJump") : _.removeAttribute("title"), y.hidden = !1, _.hidden = !1, v.hidden = !0;
-	}, A = async () => {
+	}, j = async () => {
 		if (S || c.disposed) return;
 		S = !0;
 		let e = ++C;
@@ -100,7 +100,7 @@ function c(c) {
 				responseMode: "body"
 			});
 			if (e !== C || c.disposed) return;
-			ee(t);
+			A(t);
 		} catch {
 			if (e !== C || c.disposed) return;
 			v.textContent = c.t("account.unavailable"), v.hidden = !1;
@@ -109,19 +109,19 @@ function c(c) {
 		}
 	};
 	b.addEventListener("click", () => {
-		A();
+		j();
 	}), _.addEventListener("click", () => {
 		T !== 0 && c.focus("group_ids");
 	}), c.onSavedChange(() => {
-		A();
+		j();
 	});
-	let j = () => {
-		document.visibilityState === "visible" ? (D(), A()) : E();
+	let M = () => {
+		document.visibilityState === "visible" ? (D(), j()) : E();
 	};
-	return document.addEventListener("visibilitychange", j), document.visibilityState === "visible" && D(), A(), {
+	return document.addEventListener("visibilitychange", M), document.visibilityState === "visible" && D(), j(), {
 		root: x,
 		destroy: () => {
-			C += 1, E(), document.removeEventListener("visibilitychange", j), x.remove();
+			C += 1, E(), document.removeEventListener("visibilitychange", M), x.remove();
 		}
 	};
 }
@@ -545,12 +545,12 @@ var l = /* @__PURE__ */ ((e) => (e[e.Border = -1] = "Border", e[e.Data = 0] = "D
 	}
 	addEccAndInterleave(e) {
 		let t = this.version, n = this.ecc;
-		if (e.length !== L(t, n)) throw RangeError("Invalid argument");
-		let r = T[n[0]][t], i = w[n[0]][t], a = Math.floor(I(t) / 8), o = r - a % r, s = Math.floor(a / r), c = [], l = oe(i);
+		if (e.length !== R(t, n)) throw RangeError("Invalid argument");
+		let r = T[n[0]][t], i = w[n[0]][t], a = Math.floor(L(t) / 8), o = r - a % r, s = Math.floor(a / r), c = [], l = ae(i);
 		for (let t = 0, n = 0; t < r; t++) {
 			let r = e.slice(n, n + s - i + (t < o ? 0 : 1));
 			n += r.length;
-			let a = se(r, l);
+			let a = oe(r, l);
 			t < o && r.push(0), c.push(r.concat(a));
 		}
 		let u = [];
@@ -560,7 +560,7 @@ var l = /* @__PURE__ */ ((e) => (e[e.Border = -1] = "Border", e[e.Data = 0] = "D
 		return u;
 	}
 	drawCodewords(e) {
-		if (e.length !== Math.floor(I(this.version) / 8)) throw RangeError("Invalid argument");
+		if (e.length !== Math.floor(L(this.version) / 8)) throw RangeError("Invalid argument");
 		let t = 0;
 		for (let n = this.size - 1; n >= 1; n -= 2) {
 			n === 6 && (n = 5);
@@ -675,73 +675,73 @@ var k = class {
 	getData() {
 		return this.bitData.slice();
 	}
-}, ee = [
+}, A = [
 	1,
 	10,
 	12,
 	14
-], A = [
+], j = [
 	2,
 	9,
 	11,
 	13
-], j = [
+], M = [
 	4,
 	8,
 	16,
 	16
 ];
-function M(e, t) {
+function N(e, t) {
 	return e[Math.floor((t + 7) / 17) + 1];
 }
-function N(e) {
+function P(e) {
 	let t = [];
 	for (let n of e) D(n, 8, t);
-	return new k(j, e.length, t);
+	return new k(M, e.length, t);
 }
-function te(e) {
-	if (!P(e)) throw RangeError("String contains non-numeric characters");
+function ee(e) {
+	if (!F(e)) throw RangeError("String contains non-numeric characters");
 	let t = [];
 	for (let n = 0; n < e.length;) {
 		let r = Math.min(e.length - n, 3);
 		D(Number.parseInt(e.substring(n, n + r), 10), r * 3 + 1, t), n += r;
 	}
-	return new k(ee, e.length, t);
+	return new k(A, e.length, t);
 }
-function ne(e) {
-	if (!F(e)) throw RangeError("String contains unencodable characters in alphanumeric mode");
+function te(e) {
+	if (!I(e)) throw RangeError("String contains unencodable characters in alphanumeric mode");
 	let t = [], n = 0;
 	for (; n + 2 <= e.length; n += 2) {
 		let r = _.indexOf(e.charAt(n)) * 45;
 		r += _.indexOf(e.charAt(n + 1)), D(r, 11, t);
 	}
-	return n < e.length && D(_.indexOf(e.charAt(n)), 6, t), new k(A, e.length, t);
+	return n < e.length && D(_.indexOf(e.charAt(n)), 6, t), new k(j, e.length, t);
 }
-function re(e) {
-	return e === "" ? [] : P(e) ? [te(e)] : F(e) ? [ne(e)] : [N(ae(e))];
-}
-function P(e) {
-	return h.test(e);
+function ne(e) {
+	return e === "" ? [] : F(e) ? [ee(e)] : I(e) ? [te(e)] : [P(ie(e))];
 }
 function F(e) {
+	return h.test(e);
+}
+function I(e) {
 	return g.test(e);
 }
-function ie(e, t) {
+function re(e, t) {
 	let n = 0;
 	for (let r of e) {
-		let e = M(r.mode, t);
+		let e = N(r.mode, t);
 		if (r.numChars >= 1 << e) return Infinity;
 		n += 4 + e + r.bitData.length;
 	}
 	return n;
 }
-function ae(e) {
+function ie(e) {
 	e = encodeURI(e);
 	let t = [];
 	for (let n = 0; n < e.length; n++) e.charAt(n) === "%" ? (t.push(Number.parseInt(e.substring(n + 1, n + 3), 16)), n += 2) : t.push(e.charCodeAt(n));
 	return t;
 }
-function I(e) {
+function L(e) {
 	if (e < v || e > y) throw RangeError("Version number out of range");
 	let t = (16 * e + 128) * e + 64;
 	if (e >= 2) {
@@ -750,40 +750,40 @@ function I(e) {
 	}
 	return t;
 }
-function L(e, t) {
-	return Math.floor(I(e) / 8) - w[t[0]][e] * T[t[0]][e];
+function R(e, t) {
+	return Math.floor(L(e) / 8) - w[t[0]][e] * T[t[0]][e];
 }
-function oe(e) {
+function ae(e) {
 	if (e < 1 || e > 255) throw RangeError("Degree out of range");
 	let t = [];
 	for (let n = 0; n < e - 1; n++) t.push(0);
 	t.push(1);
 	let n = 1;
 	for (let r = 0; r < e; r++) {
-		for (let e = 0; e < t.length; e++) t[e] = R(t[e], n), e + 1 < t.length && (t[e] ^= t[e + 1]);
-		n = R(n, 2);
+		for (let e = 0; e < t.length; e++) t[e] = z(t[e], n), e + 1 < t.length && (t[e] ^= t[e + 1]);
+		n = z(n, 2);
 	}
 	return t;
 }
-function se(e, t) {
+function oe(e, t) {
 	let n = t.map((e) => 0);
 	for (let r of e) {
 		let e = r ^ n.shift();
-		n.push(0), t.forEach((t, r) => n[r] ^= R(t, e));
+		n.push(0), t.forEach((t, r) => n[r] ^= z(t, e));
 	}
 	return n;
 }
-function R(e, t) {
+function z(e, t) {
 	if (e >>> 8 || t >>> 8) throw RangeError("Byte out of range");
 	let n = 0;
 	for (let r = 7; r >= 0; r--) n = n << 1 ^ (n >>> 7) * 285, n ^= (t >>> r & 1) * e;
 	return n;
 }
-function ce(e, t, n = 1, r = 40, i = -1, a = !0) {
+function se(e, t, n = 1, r = 40, i = -1, a = !0) {
 	if (!(v <= n && n <= r && r <= y) || i < -1 || i > 7) throw RangeError("Invalid value");
 	let o, s;
 	for (o = n;; o++) {
-		let n = L(o, t) * 8, i = ie(e, o);
+		let n = R(o, t) * 8, i = re(e, o);
 		if (i <= n) {
 			s = i;
 			break;
@@ -794,22 +794,22 @@ function ce(e, t, n = 1, r = 40, i = -1, a = !0) {
 		d,
 		f,
 		p
-	]) a && s <= L(o, e) * 8 && (t = e);
+	]) a && s <= R(o, e) * 8 && (t = e);
 	let c = [];
 	for (let t of e) {
-		D(t.mode[0], 4, c), D(t.numChars, M(t.mode, o), c);
+		D(t.mode[0], 4, c), D(t.numChars, N(t.mode, o), c);
 		for (let e of t.getData()) c.push(e);
 	}
-	let l = L(o, t) * 8;
+	let l = R(o, t) * 8;
 	D(0, Math.min(4, l - c.length), c), D(0, (8 - c.length % 8) % 8, c);
 	for (let e = 236; c.length < l; e ^= 253) D(e, 8, c);
 	let u = Array.from({ length: Math.ceil(c.length / 8) }, () => 0);
 	return c.forEach((e, t) => u[t >>> 3] |= e << 7 - (t & 7)), new E(o, t, u, i);
 }
-function le(e, t) {
-	let { ecc: n = "L", boostEcc: r = !1, minVersion: i = 1, maxVersion: a = 40, maskPattern: o = -1, border: s = 1 } = t || {}, c = typeof e == "string" ? re(e) : Array.isArray(e) ? [N(e)] : void 0;
+function ce(e, t) {
+	let { ecc: n = "L", boostEcc: r = !1, minVersion: i = 1, maxVersion: a = 40, maskPattern: o = -1, border: s = 1 } = t || {}, c = typeof e == "string" ? ne(e) : Array.isArray(e) ? [P(e)] : void 0;
 	if (!c) throw Error(`uqr only supports encoding string and binary data, but got: ${typeof e}`);
-	let l = ce(c, m[n], i, a, o, r), u = ue({
+	let l = se(c, m[n], i, a, o, r), u = le({
 		version: l.version,
 		maskPattern: l.mask,
 		size: l.size,
@@ -818,7 +818,7 @@ function le(e, t) {
 	}, s);
 	return t?.invert && (u.data = u.data.map((e) => e.map((e) => !e))), t?.onEncoded?.(u), u;
 }
-function ue(e, t = 1) {
+function le(e, t = 1) {
 	if (!t) return e;
 	let { size: n } = e, r = n + t * 2;
 	e.size = r, e.data.forEach((e) => {
@@ -832,22 +832,22 @@ function ue(e, t = 1) {
 	for (let n = 0; n < t; n++) e.types.unshift(Array.from({ length: r }, (e) => i)), e.types.push(Array.from({ length: r }, (e) => i));
 	return e;
 }
-function z(e) {
+function B(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function de(e, t = {}) {
-	let n = le(e, t), { pixelSize: r = 10, whiteColor: i = "white", blackColor: a = "black" } = t, o = n.size * r, s = n.size * r, c = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${o}">`, l = [];
+function ue(e, t = {}) {
+	let n = ce(e, t), { pixelSize: r = 10, whiteColor: i = "white", blackColor: a = "black" } = t, o = n.size * r, s = n.size * r, c = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${o}">`, l = [];
 	for (let e = 0; e < n.size; e++) for (let t = 0; t < n.size; t++) {
 		let i = t * r, a = e * r;
 		n.data[e][t] && l.push(`M${i},${a}h${r}v${r}h-${r}z`);
 	}
-	return c += `<rect fill="${z(i)}" width="${s}" height="${o}"/>`, c += `<path fill="${z(a)}" d="${l.join("")}"/>`, c += "</svg>", c;
+	return c += `<rect fill="${B(i)}" width="${s}" height="${o}"/>`, c += `<path fill="${B(a)}" d="${l.join("")}"/>`, c += "</svg>", c;
 }
 // src/bind-card.ts
-var fe = 1500, pe = 500, me = 300, he = 3;
-function ge(e) {
+var de = 1500, fe = 500, pe = 300, me = 3;
+function he(e) {
 	try {
-		let t = de(e, {
+		let t = ue(e, {
 			ecc: "M",
 			border: 2,
 			pixelSize: 4,
@@ -859,11 +859,11 @@ function ge(e) {
 		return null;
 	}
 }
-function _e(e) {
+function ge(e) {
 	let t = Math.max(0, Math.floor(e)), n = Math.floor(t / 60);
 	return `${String(n).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
-function ve(t) {
+function _e(t) {
 	let n = "qqbot-bind-title", r = e("div", { class: "qqbot-bind__body" }), i = e("p", {
 		class: "qqbot-live",
 		role: "status",
@@ -877,7 +877,7 @@ function ve(t) {
 	}, t.t("bind.title")), e("p", { class: "qqbot-card__hint" }, t.t("bind.hint"))), r, i), o = t.getValue("app_id") !== "" || t.secretSaved ? "ready" : "idle", s = t.getValue("app_id"), c = "", l = "", u = 0, d = 0, f = 0, p, m, h = null, g = null, _ = () => {
 		p !== void 0 && window.clearInterval(p), m !== void 0 && window.clearInterval(m), p = void 0, m = void 0, h = null;
 	}, v = () => {
-		h && (h.textContent = t.t("bind.expires", { time: _e((u - Date.now()) / 1e3) }));
+		h && (h.textContent = t.t("bind.expires", { time: ge((u - Date.now()) / 1e3) }));
 	}, y = (t, n, r) => {
 		let i = e("button", {
 			type: "button",
@@ -927,7 +927,7 @@ function ve(t) {
 		r.replaceChildren(...n), c && c.focus();
 	}, S = (e) => {
 		let t = typeof e == "number" ? e : Number(e);
-		return Number.isFinite(t) && t > 0 ? t : me;
+		return Number.isFinite(t) && t > 0 ? t : pe;
 	}, C = () => {
 		_(), o = "expired", x();
 	}, w = async (e, n) => {
@@ -937,9 +937,10 @@ function ve(t) {
 			e === d && !t.disposed && (o = "error", x());
 			return;
 		}
-		if (t.setValue("app_id", r), t.setValue("app_secret", a, !1), await t.bridge.settings.save(), e !== d || t.disposed) return;
-		let c = t.bridge.settings.values();
-		c.app_id !== r || (c.app_secret ?? "") !== "" ? (o = "error", x(), i.textContent = t.t("error.saveFailed")) : (s = r, t.markSecretSaved(), t.syncFromBridge(), o = "bound", x(), t.toast("success", t.t("bind.bound"), t.t("bind.boundId", { id: r })));
+		let c = (t.savedValues.app_id ?? s).trim(), l = c !== "" && c !== r, u = t.getValue("group_ids"), f = l && u.trim() !== "";
+		if (f && t.setValue("group_ids", ""), t.setValue("app_id", r), t.setValue("app_secret", a, !1), await t.bridge.settings.save(), e !== d || t.disposed) return;
+		let p = t.bridge.settings.values();
+		p.app_id !== r || (p.app_secret ?? "") !== "" ? (f && t.setValue("group_ids", u), o = "error", x(), i.textContent = t.t("error.saveFailed")) : (s = r, t.markSecretSaved(), t.syncFromBridge(), o = "bound", x(), f ? t.toast("success", t.t("bind.bound"), t.t("bind.groupsCleared")) : t.toast("success", t.t("bind.bound"), t.t("bind.boundId", { id: r })));
 	}, T = async (e) => {
 		if (e !== d || t.disposed || o !== "waiting") return;
 		if (Date.now() >= u) {
@@ -954,7 +955,7 @@ function ve(t) {
 			});
 		} catch {
 			if (e !== d || t.disposed) return;
-			f += 1, f >= he && (o = "error", x());
+			f += 1, f >= me && (o = "error", x());
 			return;
 		}
 		if (e !== d || t.disposed) return;
@@ -976,11 +977,11 @@ function ve(t) {
 				o = "error", x();
 				return;
 			}
-			c = r, l = i, u = Date.now() + S(n.expiresInSeconds) * 1e3, g = ge(l), o = "waiting", x(), m = window.setInterval(() => {
+			c = r, l = i, u = Date.now() + S(n.expiresInSeconds) * 1e3, g = he(l), o = "waiting", x(), m = window.setInterval(() => {
 				o === "waiting" && (Date.now() >= u ? C() : v());
-			}, pe), p = window.setInterval(() => {
+			}, fe), p = window.setInterval(() => {
 				T(e);
-			}, fe);
+			}, de);
 		} catch {
 			if (e !== d || t.disposed) return;
 			o = "error", x();
@@ -994,121 +995,129 @@ function ve(t) {
 	};
 }
 // src/footer.ts
-var ye = 4e3;
-function B(e) {
+var ve = 4e3;
+function V(e) {
 	return (/* @__PURE__ */ new Date()).toLocaleTimeString(e.zh ? "zh-CN" : "en-US", {
 		hour: "2-digit",
 		minute: "2-digit"
 	});
 }
-function be(t) {
+function ye(t) {
 	let n = "qqbot-footer-title", r = e("pre", { class: "qqbot-output" });
 	r.hidden = !0;
 	let i = e("p", {
+		class: "qqbot-dirty",
+		role: "status"
+	});
+	i.hidden = !0;
+	let a = e("p", {
 		class: "qqbot-live",
 		role: "status",
 		"aria-live": "polite"
-	}), a = (t, n) => {
+	}), o = (t, n) => {
 		let r = e("button", {
 			type: "button",
 			class: `qqbot-btn qqbot-btn--${t}`
 		});
 		return r.addEventListener("click", n), r;
-	}, o = null, s = !1, c, l = a("primary", () => {
-		y();
-	}), u = a("ghost", () => v()), d = a("secondary", () => {
+	}, s = null, c = !1, l, u = o("primary", () => {
 		x();
-	}), f = a("secondary", () => {
-		S();
-	}), p = e("section", {
+	}), d = o("ghost", () => b()), f = o("secondary", () => {
+		C();
+	}), p = o("secondary", () => {
+		w();
+	}), m = e("section", {
 		class: "qqbot-card qqbot-footer",
 		"aria-labelledby": n
 	}, e("header", { class: "qqbot-card__header" }, e("h3", {
 		class: "qqbot-card__title",
 		id: n
-	}, t.t("footer.title")), e("p", { class: "qqbot-card__hint" }, t.t("footer.hint"))), e("div", { class: "qqbot-footer__row" }, e("div", { class: "qqbot-footer__group" }, l, u), e("div", { class: "qqbot-footer__group" }, d, f)), r, i), m = () => {
-		l.disabled = o !== null, u.disabled = o !== null, d.disabled = o !== null, f.disabled = o !== null, l.textContent = o === "save" ? t.t("footer.saveBusy") : t.t("footer.save"), u.textContent = s ? t.t("footer.resetArmed") : t.t("footer.reset"), d.textContent = o === "test" ? t.t("footer.testBusy") : t.t("footer.test"), f.textContent = o === "status" ? t.t("footer.statusBusy") : t.t("footer.status");
-	}, h = (e) => {
+	}, t.t("footer.title")), e("p", { class: "qqbot-card__hint" }, t.t("footer.hint"))), i, e("div", { class: "qqbot-footer__row" }, e("div", { class: "qqbot-footer__group" }, u, d), e("div", { class: "qqbot-footer__group" }, f, p)), r, a), h = () => {
+		let e = t.isDirty();
+		i.hidden = !e, i.textContent = e ? t.t("footer.unsaved") : "";
+	}, g = () => {
+		u.disabled = s !== null, d.disabled = s !== null, f.disabled = s !== null, p.disabled = s !== null, u.textContent = s === "save" ? t.t("footer.saveBusy") : t.t("footer.save"), d.textContent = c ? t.t("footer.resetArmed") : t.t("footer.reset"), f.textContent = s === "test" ? t.t("footer.testBusy") : t.t("footer.test"), p.textContent = s === "status" ? t.t("footer.statusBusy") : t.t("footer.status");
+	}, _ = (e) => {
 		let n = t.getValue("app_secret");
 		return n.length < 4 ? e : e.split(n).join("***");
-	}, g = (e, t) => {
+	}, v = (e, t) => {
 		let n = e.trim();
 		r.hidden = n === "", r.classList.toggle("qqbot-output--bad", t === "bad"), r.textContent = n;
-	}, _ = () => {
-		c !== void 0 && window.clearTimeout(c), c = void 0, s = !1, m();
+	}, y = () => {
+		l !== void 0 && window.clearTimeout(l), l = void 0, c = !1, g();
 	};
-	function v() {
-		o || (s ? b() : (s = !0, m(), c = window.setTimeout(_, ye)));
-	}
-	async function y() {
-		if (!o) {
-			o = "save", m();
-			try {
-				await t.bridge.settings.save(), t.syncFromBridge(), i.textContent = `${t.t("footer.savedAt", { time: B(t) })}`;
-			} catch {
-				g(t.t("error.generic"), "bad"), i.textContent = t.t("error.generic");
-			} finally {
-				o = null, m();
-			}
-		}
-	}
-	async function b() {
-		if (!o) {
-			_(), o = "reset", m();
-			try {
-				await t.bridge.settings.reset(), t.syncFromBridge(), i.textContent = t.t("footer.resetDone", { time: B(t) });
-			} catch {
-				g(t.t("error.generic"), "bad"), i.textContent = t.t("error.generic");
-			} finally {
-				o = null, m();
-			}
-		}
+	function b() {
+		s || (c ? S() : (c = !0, g(), l = window.setTimeout(y, ve)));
 	}
 	async function x() {
-		if (!o) {
-			o = "test", m();
+		if (!s) {
+			s = "save", g();
 			try {
-				let e = await t.request("/test-push", {
-					method: "POST",
-					body: {}
-				}), n = e?.ok === !0, r = h(typeof e?.message == "string" ? e.message : t.t("error.generic"));
-				g(r, n ? "ok" : "bad"), i.textContent = n ? t.t("footer.testOk") : t.t("footer.testFail"), t.toast(n ? "success" : "error", n ? t.t("footer.testOk") : t.t("footer.testFail"), r);
+				await t.bridge.settings.save(), t.syncFromBridge(), a.textContent = `${t.t("footer.savedAt", { time: V(t) })}`;
 			} catch {
-				g(t.t("error.generic"), "bad"), i.textContent = t.t("footer.testFail"), t.toast("error", t.t("footer.testFail"), t.t("error.generic"));
+				v(t.t("error.generic"), "bad"), a.textContent = t.t("error.generic");
 			} finally {
-				o = null, m();
+				s = null, g();
 			}
 		}
 	}
 	async function S() {
-		if (!o) {
-			o = "status", m();
+		if (!s) {
+			y(), s = "reset", g();
+			try {
+				await t.bridge.settings.reset(), t.syncFromBridge(), a.textContent = t.t("footer.resetDone", { time: V(t) });
+			} catch {
+				v(t.t("error.generic"), "bad"), a.textContent = t.t("error.generic");
+			} finally {
+				s = null, g();
+			}
+		}
+	}
+	async function C() {
+		if (!s) {
+			s = "test", g();
+			try {
+				let e = await t.request("/test-push", {
+					method: "POST",
+					body: {}
+				}), n = e?.ok === !0, r = _(typeof e?.message == "string" ? e.message : t.t("error.generic"));
+				v(r, n ? "ok" : "bad"), a.textContent = n ? t.t("footer.testOk") : t.t("footer.testFail"), t.toast(n ? "success" : "error", n ? t.t("footer.testOk") : t.t("footer.testFail"), r);
+			} catch {
+				v(t.t("error.generic"), "bad"), a.textContent = t.t("footer.testFail"), t.toast("error", t.t("footer.testFail"), t.t("error.generic"));
+			} finally {
+				s = null, g();
+			}
+		}
+	}
+	async function w() {
+		if (!s) {
+			s = "status", g();
 			try {
 				let e = await t.request("/status", {
 					method: "POST",
 					body: {}
-				}), n = h(typeof e?.text == "string" ? e.text : t.t("error.generic"));
-				g(n, "ok"), i.textContent = t.t("footer.statusOk"), t.toast("success", t.t("footer.statusOk"));
+				}), n = _(typeof e?.text == "string" ? e.text : t.t("error.generic"));
+				v(n, "ok"), a.textContent = t.t("footer.statusOk"), t.toast("success", t.t("footer.statusOk"));
 			} catch {
-				g(t.t("error.generic"), "bad"), i.textContent = t.t("footer.statusFail"), t.toast("error", t.t("footer.statusFail"), t.t("error.generic"));
+				v(t.t("error.generic"), "bad"), a.textContent = t.t("footer.statusFail"), t.toast("error", t.t("footer.statusFail"), t.t("error.generic"));
 			} finally {
-				o = null, m();
+				s = null, g();
 			}
 		}
 	}
-	return m(), {
-		root: p,
+	return t.onDirtyChange(h), h(), g(), {
+		root: m,
 		destroy: () => {
-			c !== void 0 && window.clearTimeout(c), c = void 0;
+			l !== void 0 && window.clearTimeout(l), l = void 0;
 		}
 	};
 }
 // src/form.ts
-var xe = {
+var be = {
 	group_ids: 4,
 	category_filter: 4,
 	message_template: 10
-}, Se = {
+}, xe = {
 	excerpt_limit: {
 		min: 0,
 		max: 5e3,
@@ -1140,16 +1149,16 @@ var xe = {
 		step: 1
 	}
 };
-function V(e) {
+function H(e) {
 	return e instanceof HTMLInputElement && e.type === "checkbox" ? e.checked ? "true" : "false" : e.value;
 }
-function H(t, n) {
+function U(t, n) {
 	return t.description ? e("p", {
 		class: "qqbot-field__desc",
 		id: n
 	}, t.description) : null;
 }
-function U(t, n) {
+function W(t, n) {
 	let r = t.item(n);
 	if (!r) return null;
 	let i = `sforum-qqbot-${n}`, a = `${i}-desc`, o = r.description ? { "aria-describedby": a } : {};
@@ -1166,8 +1175,8 @@ function U(t, n) {
 		}, e("label", {
 			class: "qqbot-check",
 			for: i
-		}, s, e("span", {}, r.label || n)), H(r, a));
-		return t.registerControl(n, s, () => V(s)), {
+		}, s, e("span", {}, r.label || n)), U(r, a));
+		return t.registerControl(n, s, () => H(s)), {
 			root: c,
 			control: s,
 			item: r
@@ -1190,7 +1199,7 @@ function U(t, n) {
 	} else if (r.type === "textarea") {
 		let a = e("textarea", {
 			id: i,
-			rows: xe[n] ?? 3,
+			rows: be[n] ?? 3,
 			class: n === "message_template" ? "qqbot-input qqbot-input--mono" : "qqbot-input",
 			placeholder: r.placeholder || "",
 			spellcheck: "false",
@@ -1198,7 +1207,7 @@ function U(t, n) {
 		});
 		a.value = t.getValue(n), s = a;
 	} else if (r.type === "number") {
-		let r = Se[n], a = e("input", {
+		let r = xe[n], a = e("input", {
 			type: "number",
 			id: i,
 			class: "qqbot-input",
@@ -1238,23 +1247,23 @@ function U(t, n) {
 	}, e("div", { class: "qqbot-field__head" }, e("label", {
 		class: "qqbot-field__label",
 		for: i
-	}, r.label || n), l), s, c, H(r, a));
+	}, r.label || n), l), s, c, U(r, a));
 	if (r.type === "secret") {
 		let e = s;
 		t.onSecretSavedChange(() => {
 			e.placeholder = t.secretSaved ? t.t("field.keepSecret") : t.t("field.secretPlaceholder"), l && (l.hidden = !t.secretSaved);
 		});
 	}
-	return t.registerControl(n, s, () => V(s)), {
+	return t.registerControl(n, s, () => H(s)), {
 		root: u,
 		control: s,
 		item: r
 	};
 }
-function W(t, n) {
+function G(t, n) {
 	let r = `qqbot-section-${n.id}`, i = e("div", { class: "qqbot-grid" });
 	for (let e of n.keys) {
-		let n = U(t, e);
+		let n = W(t, e);
 		n && i.append(n.root);
 	}
 	return e("section", {
@@ -1266,32 +1275,32 @@ function W(t, n) {
 	}, n.title), n.hint ? e("p", { class: "qqbot-card__hint" }, n.hint) : null), i);
 }
 // src/groups-card.ts
-var G = "group_ids", Ce = 6, we = {
+var K = "group_ids", Se = 6, Ce = {
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",
 	hour: "2-digit",
 	minute: "2-digit"
 };
-function K(e) {
+function q(e) {
 	return typeof e == "string" ? e : "";
 }
-function q(e) {
+function J(e) {
 	return typeof e == "number" && Number.isFinite(e) && e > 0 ? Math.floor(e) : 0;
 }
-function J(e) {
+function Y(e) {
 	return e.split(",").map((e) => e.trim());
 }
-function Y(e, t) {
-	return e.split("\n").some((e) => J(e).some((e) => e === t));
+function X(e, t) {
+	return e.split("\n").some((e) => Y(e).some((e) => e === t));
 }
-function Te(e, t) {
+function we(e, t) {
 	return `${e}${e === "" || e.endsWith("\n") ? "" : "\n"}${t}`;
 }
-function Ee(e, t) {
+function Te(e, t) {
 	let n = [];
 	for (let r of e.split("\n")) {
-		let e = J(r);
+		let e = Y(r);
 		if (!e.some((e) => e === t)) {
 			n.push(r);
 			continue;
@@ -1302,26 +1311,26 @@ function Ee(e, t) {
 	let r = n.join("\n");
 	return e.endsWith("\n") && r !== "" && !r.endsWith("\n") ? `${r}\n` : r;
 }
-function De(e) {
+function Ee(e) {
 	if (!Array.isArray(e)) return [];
 	let t = [];
 	for (let n of e) {
 		if (!n || typeof n != "object") continue;
-		let e = n, r = K(e.openid).trim();
+		let e = n, r = q(e.openid).trim();
 		if (r === "") continue;
-		let i = K(e.name).trim(), a = K(e.lastSeenAt), o = Date.parse(a);
+		let i = q(e.name).trim(), a = q(e.lastSeenAt), o = Date.parse(a);
 		t.push({
 			openid: r,
 			name: i,
 			nameUnavailable: e.nameUnavailable === !0,
-			count: q(e.count),
+			count: J(e.count),
 			lastSeen: Number.isFinite(o) ? o : -Infinity,
 			lastSeenText: a
 		});
 	}
 	return t.sort((e, t) => t.lastSeen - e.lastSeen);
 }
-function Oe(t) {
+function De(t) {
 	let n = "qqbot-groups-title", r = e("p", {
 		class: "qqbot-groups__status",
 		role: "status",
@@ -1345,14 +1354,14 @@ function Oe(t) {
 	}, f = (e) => {
 		r.textContent = e;
 	}, p = () => {
-		let e = t.getValue(G);
-		for (let [t, n] of c) n.checked = Y(e, t);
+		let e = t.getValue(K);
+		for (let [t, n] of c) n.checked = X(e, t);
 	}, m = (e, n) => {
-		let r = t.getValue(G);
-		t.setValue(G, n.checked ? Te(r, e) : Ee(r, e)), p();
-	}, h = (e) => e.name !== "" && !e.nameUnavailable ? e.name : `${e.openid.slice(0, Ce)}…`, g = (e) => {
+		let r = t.getValue(K);
+		t.setValue(K, n.checked ? we(r, e) : Te(r, e)), p();
+	}, h = (e) => e.name !== "" && !e.nameUnavailable ? e.name : `${e.openid.slice(0, Se)}…`, g = (e) => {
 		let n = Date.parse(e.lastSeenText);
-		return Number.isFinite(n) ? new Date(n).toLocaleString(t.zh ? "zh-CN" : "en-US", we) : e.lastSeenText;
+		return Number.isFinite(n) ? new Date(n).toLocaleString(t.zh ? "zh-CN" : "en-US", Ce) : e.lastSeenText;
 	}, _ = (n) => {
 		c.clear(), a.replaceChildren(), n.forEach((n, r) => {
 			let i = `qqbot-group-${r}`, o = e("input", {
@@ -1360,7 +1369,7 @@ function Oe(t) {
 				id: i,
 				class: "qqbot-groups__box"
 			});
-			o.checked = Y(t.getValue(G), n.openid), o.addEventListener("change", () => m(n.openid, o)), c.set(n.openid, o), a.append(e("li", { class: "qqbot-groups__row" }, o, e("label", {
+			o.checked = X(t.getValue(K), n.openid), o.addEventListener("change", () => m(n.openid, o)), c.set(n.openid, o), a.append(e("li", { class: "qqbot-groups__row" }, o, e("label", {
 				class: "qqbot-groups__label",
 				for: i
 			}, e("span", {
@@ -1370,35 +1379,37 @@ function Oe(t) {
 				time: g(n),
 				count: n.count
 			})))));
-		}), a.hidden = n.length === 0;
+		}), a.hidden = n.length === 0, p();
 	}, v = (e) => {
-		let n = De(e?.groups), r = e?.claimEnabled !== !1, i = q(e?.recordingLimit);
+		let n = Ee(e?.groups), r = e?.claimEnabled !== !1, i = J(e?.recordingLimit);
 		_(n), r ? n.length === 0 ? d(t.t("groups.empty")) : i > 0 && n.length >= i ? d(t.t("groups.limit", { n: i })) : d("") : d(t.t("groups.claimOff")), f(t.t("groups.updated", { n: n.length }));
 	}, y = () => {
 		c.clear(), a.replaceChildren(), a.hidden = !0, d(t.t("groups.unavailable")), f(t.t("groups.unavailable"));
-	}, b = async () => {
-		if (l || t.disposed) return;
+	}, b = async (e = !1) => {
+		if (!e && l || t.disposed) return;
 		l = !0;
-		let e = ++u;
+		let n = ++u;
 		o.disabled = !0, o.textContent = t.t("groups.refreshing"), f(t.t("groups.loading"));
 		try {
-			let n = await t.bridge.request("/groups/list", {
+			let e = await t.bridge.request("/groups/list", {
 				method: "POST",
 				body: {},
 				responseMode: "body"
 			});
-			if (e !== u || t.disposed) return;
-			v(n);
+			if (n !== u || t.disposed) return;
+			v(e);
 		} catch {
-			if (e !== u || t.disposed) return;
+			if (n !== u || t.disposed) return;
 			y();
 		} finally {
-			e === u && !t.disposed && (l = !1, o.disabled = !1, o.textContent = t.t("groups.refresh"));
+			n === u && !t.disposed && (l = !1, o.disabled = !1, o.textContent = t.t("groups.refresh"));
 		}
 	};
 	return o.addEventListener("click", () => {
 		b();
-	}), t.onInput([G], p), b(), {
+	}), t.onInput([K], p), t.onSavedChange(() => {
+		b(!0);
+	}), b(), {
 		root: s,
 		destroy: () => {
 			u += 1, c.clear(), s.remove();
@@ -1406,7 +1417,7 @@ function Oe(t) {
 	};
 }
 // src/i18n.ts
-var ke = {
+var Oe = {
 	"account.title": "当前账号",
 	"account.refresh": "刷新",
 	"account.refreshing": "刷新中…",
@@ -1436,6 +1447,7 @@ var ke = {
 	"bind.saving": "扫码成功，正在保存凭据…",
 	"bind.bound": "已绑定并保存",
 	"bind.boundId": "当前 AppID：{id}",
+	"bind.groupsCleared": "已切换机器人并清空原群 ID 列表，请在新群拉入或 @ 机器人后重新勾选并保存。",
 	"bind.expired": "二维码已过期，请重新生成。",
 	"bind.error": "绑定流程没有走通，请重试；也可以直接手动填写凭据。",
 	"group.connection": "连接",
@@ -1503,6 +1515,7 @@ var ke = {
 	"footer.statusBusy": "正在读取…",
 	"footer.savedAt": "已提交保存 · {time}",
 	"footer.resetDone": "已提交恢复默认 · {time}",
+	"footer.unsaved": "存在未保存修改：测试消息将按已保存配置发送，请先保存。",
 	"footer.testOk": "测试消息已发出",
 	"footer.testFail": "测试消息没有发出",
 	"footer.statusOk": "状态已刷新",
@@ -1517,7 +1530,7 @@ var ke = {
 	"error.serviceDetail": "后端可能刚重启或返回了错误；稍后再试，原始错误不会显示在这里。",
 	"error.generic": "操作没有成功，请重试。",
 	"error.saveFailed": "扫码成功，但自动保存没有生效，请检查后在页面底部手动保存。"
-}, Ae = {
+}, ke = {
 	"account.title": "Current account",
 	"account.refresh": "Refresh",
 	"account.refreshing": "Refreshing…",
@@ -1547,6 +1560,7 @@ var ke = {
 	"bind.saving": "Scanned. Saving the credentials…",
 	"bind.bound": "Connected and saved",
 	"bind.boundId": "Current AppID: {id}",
+	"bind.groupsCleared": "Switched to a different bot and cleared the old group ID list. Add the bot to the new group or mention it there, then tick the groups and save.",
 	"bind.expired": "The code expired. Generate a new one.",
 	"bind.error": "The connection flow did not go through. Try again, or enter the credentials by hand.",
 	"group.connection": "Connection",
@@ -1614,6 +1628,7 @@ var ke = {
 	"footer.statusBusy": "Reading…",
 	"footer.savedAt": "Save submitted · {time}",
 	"footer.resetDone": "Restore submitted · {time}",
+	"footer.unsaved": "There are unsaved changes: the test message uses the saved settings. Save first.",
 	"footer.testOk": "The test message went out",
 	"footer.testFail": "The test message did not go out",
 	"footer.statusOk": "Status refreshed",
@@ -1629,8 +1644,8 @@ var ke = {
 	"error.generic": "That did not work. Please try again.",
 	"error.saveFailed": "Scanned, but the automatic save did not take effect. Check the form and save it at the bottom of the page."
 };
-function je(e) {
-	let t = (e || "").toLowerCase().startsWith("zh"), n = t ? ke : Ae;
+function Ae(e) {
+	let t = (e || "").toLowerCase().startsWith("zh"), n = t ? Oe : ke;
 	return {
 		zh: t,
 		t: (e, t) => {
@@ -1641,7 +1656,7 @@ function je(e) {
 	};
 }
 // src/template.ts
-var Me = [
+var je = [
 	{
 		token: "title",
 		alias: "标题"
@@ -1678,13 +1693,13 @@ var Me = [
 		token: "signature",
 		alias: "签名"
 	}
-], X = [
+], Z = [
 	"message_template",
 	"message_format",
 	"signature",
 	"excerpt_limit",
 	"max_message_chars"
-], Ne = 300, Pe = [
+], Me = 300, Ne = [
 	{
 		label: "template.presetDefault",
 		text: null
@@ -1697,7 +1712,7 @@ var Me = [
 		label: "template.presetNotice",
 		text: "【社区公告】{{title}}\n\n{{excerpt}}\n\n分类：{{category}}｜作者：{{author}}\n详情：{{url}}\n{{signature}}"
 	}
-], Z = [
+], Q = [
 	{
 		token: "title",
 		label: "template.sampleTitle"
@@ -1719,7 +1734,7 @@ var Me = [
 		label: "template.sampleUrl"
 	}
 ];
-function Q(e) {
+function Pe(e) {
 	if (e.trim() === "") return;
 	let t = Number.parseInt(e, 10);
 	return Number.isFinite(t) ? t : void 0;
@@ -1735,7 +1750,7 @@ function Fe(e, t) {
 }
 function Ie(t, n) {
 	let r = e("div", { class: "qqbot-chips" });
-	for (let i of Me) {
+	for (let i of je) {
 		let a = `{{${i.token}}}`, o = e("button", {
 			type: "button",
 			class: "qqbot-chip",
@@ -1754,7 +1769,7 @@ function Le(t, n) {
 	}), a = [], o = () => {
 		for (let e of a) e.setAttribute("aria-pressed", "false");
 	}, s = t.item("message_template")?.default ?? "";
-	for (let r of Pe) {
+	for (let r of Ne) {
 		let c = r.text ?? s;
 		if (c === "") continue;
 		let l = e("button", {
@@ -1785,7 +1800,7 @@ function Re(t) {
 	let d = e("span", { class: "qqbot-preview__sampled" }, t.t("template.sampleUsed"));
 	d.hidden = !0;
 	let f = {}, p = e("div", { class: "qqbot-preview__sample-grid" });
-	for (let n of Z) {
+	for (let n of Q) {
 		f[n.token] = "";
 		let r = `qqbot-sample-${n.token}`, i = e("input", {
 			type: "text",
@@ -1809,12 +1824,12 @@ function Re(t) {
 	}, e("header", { class: "qqbot-preview__head" }, e("h4", {
 		class: "qqbot-preview__title",
 		id: n
-	}, t.t("template.preview")), a, d, i, o), u, m, r, s, h), _, v = 0, y = "saved", b = "", x = !1, S = () => X.some((e) => $(t.getValue(e)) !== $(t.savedValues[e])), C = () => {
+	}, t.t("template.preview")), a, d, i, o), u, m, r, s, h), _, v = 0, y = "saved", b = "", x = !1, S = () => Z.some((e) => $(t.getValue(e)) !== $(t.savedValues[e])), C = () => {
 		let e = S(), n = e && y === "draft";
 		return a.textContent = t.t(n ? "template.previewDraftBadge" : "template.previewSavedBadge"), a.classList.toggle("qqbot-badge--quiet", n), u.hidden = !e, l.hidden = !e, e && (c.textContent = t.t(n ? "template.previewDirtyDraft" : "template.previewDirty"), l.textContent = t.t(n ? "template.previewUseSaved" : "template.previewUseDraft")), n;
 	}, w = () => {
 		let e = {};
-		for (let t of Z) {
+		for (let t of Q) {
 			let n = f[t.token] ?? "";
 			n.trim() !== "" && (e[t.token] = n);
 		}
@@ -1822,18 +1837,18 @@ function Re(t) {
 	}, T = (e) => {
 		if (typeof e != "object" || !e) return;
 		let n = e;
-		for (let e of X) {
+		for (let e of Z) {
 			let r = $(n[e]);
 			r !== null && (t.savedValues[e] = r);
 		}
-		C();
+		t.notifyDirty(), C();
 	}, E = (e) => {
 		let n = w(), r = n === void 0 ? {} : { sample: n };
 		if (!e) return {
 			source: "saved",
 			...r
 		};
-		let i = Q(t.getValue("excerpt_limit")), a = Q(t.getValue("max_message_chars"));
+		let i = Pe(t.getValue("excerpt_limit")), a = Pe(t.getValue("max_message_chars"));
 		return {
 			source: "draft",
 			template: t.getValue("message_template"),
@@ -1863,7 +1878,7 @@ function Re(t) {
 				return n !== v || t.disposed || (o.hidden = !0, d.hidden = !0, s.hidden = !0, r.classList.add("is-empty"), r.textContent = t.t("template.previewFailed"), i.textContent = ""), !1;
 			}
 		}
-	}, k = (e = Ne) => {
+	}, k = (e = Me) => {
 		_ !== void 0 && window.clearTimeout(_), _ = window.setTimeout(() => {
 			_ = void 0, O();
 		}, e);
@@ -1872,9 +1887,9 @@ function Re(t) {
 		y = y === "draft" ? "saved" : "draft", k(0);
 	}), t.onSavedChange(() => {
 		y = "saved", b = "", x = !1, k(0);
-	}), t.onInput(X, () => {
+	}), t.onInput(Z, () => {
 		C();
-	}), t.onInput(X, k), C(), k(0), {
+	}), t.onInput(Z, k), C(), k(0), {
 		root: g,
 		stop: () => {
 			_ !== void 0 && window.clearTimeout(_), _ = void 0;
@@ -1882,19 +1897,19 @@ function Re(t) {
 	};
 }
 function ze(e) {
-	let t = W(e, {
+	let t = G(e, {
 		id: "template",
 		keys: ["message_format", "excerpt_limit"],
 		title: e.t("group.template"),
 		hint: e.t("group.template.hint")
-	}), n = t.querySelector(".qqbot-grid"), r = U(e, "message_template");
+	}), n = t.querySelector(".qqbot-grid"), r = W(e, "message_template");
 	if (n && r) {
 		let t = () => r.control;
 		r.root.insertBefore(Le(e, t), r.control), r.root.insertBefore(Ie(e, t), r.control), n.append(r.root);
 	}
 	let i = Re(e);
 	n && n.append(i.root);
-	let a = U(e, "signature");
+	let a = W(e, "signature");
 	return n && a && n.append(a.root), {
 		root: t,
 		stop: i.stop
@@ -1958,7 +1973,7 @@ function Ke(e) {
 	return t === void 0 || t === 404 ? "route" : t === 401 || t === 403 ? "permission" : t === 429 ? "rate" : "service";
 }
 function qe(t) {
-	let n = je(t.locale), r = n.t, i = t.settings.items ?? [], a = /* @__PURE__ */ new Map(), o = {}, s = {};
+	let n = Ae(t.locale), r = n.t, i = t.settings.items ?? [], a = /* @__PURE__ */ new Map(), o = {}, s = {};
 	for (let e of i) {
 		a.set(e.key, e);
 		let t = typeof e.value == "string" ? e.value : e.default ?? "";
@@ -1972,12 +1987,18 @@ function qe(t) {
 	let f = (e) => {
 		let t = We[e];
 		l.textContent = r(t.title), u.textContent = r(t.detail), d.hidden = !1;
-	}, p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Set(), g = /* @__PURE__ */ new Set(), _ = (e) => {
+	}, p = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), h = /* @__PURE__ */ new Set(), g = /* @__PURE__ */ new Set(), _ = /* @__PURE__ */ new Set(), v = () => {
+		for (let e of Object.keys(o)) if ((o[e] ?? "") !== (s[e] ?? "")) return !0;
+		return !1;
+	}, y = () => {
+		for (let e of _) e();
+	}, b = (e) => {
 		let t = m.get(e);
 		if (t) for (let e of t) e();
-	}, v = (e, t) => {
+		y();
+	}, x = (e, t) => {
 		e instanceof HTMLInputElement && e.type === "checkbox" ? e.checked = t === "true" : e.value !== t && (e.value = t);
-	}, y = {
+	}, S = {
 		bridge: t,
 		i18n: n,
 		t: r,
@@ -2004,16 +2025,21 @@ function qe(t) {
 			description: r
 		}),
 		getValue: (e) => o[e] ?? "",
+		isDirty: v,
+		onDirtyChange: (e) => {
+			_.add(e);
+		},
+		notifyDirty: y,
 		setValue: (e, n, r = !0) => {
 			o[e] = n, t.settings.updateValue(e, n);
 			let i = p.get(e);
-			r && i && v(i, n);
+			r && i && x(i, n), b(e);
 		},
 		registerControl: (e, n, r) => {
 			p.set(e, n);
 			let i = () => {
 				let n = r();
-				o[e] !== n && (o[e] = n, t.settings.updateValue(e, n)), _(e);
+				o[e] !== n && (o[e] = n, t.settings.updateValue(e, n)), b(e);
 			};
 			n.addEventListener("input", i), n.addEventListener("change", i);
 		},
@@ -2028,37 +2054,45 @@ function qe(t) {
 			let e = t.settings.values(), n = !1;
 			for (let t of Object.keys(o)) {
 				let r = e[t];
-				if (typeof r != "string" || r === o[t]) continue;
+				if (typeof r != "string") continue;
+				if (Ue.includes(t)) {
+					if (r === o[t]) continue;
+					o[t] = r;
+					let e = p.get(t);
+					e && x(e, r), n = !0;
+					continue;
+				}
+				if (a.get(t)?.type !== "secret" && (s[t] = r), r === o[t]) continue;
 				o[t] = r;
 				let i = p.get(t);
-				i && v(i, r), Ue.includes(t) && (n = !0);
+				i && x(i, r);
 			}
 			for (let e of g) e();
-			n && _("message_template");
+			n && b("message_template"), y();
 		},
 		onSavedChange: (e) => {
 			g.add(e);
 		},
 		markSecretSaved: () => {
-			y.secretSaved = !0;
+			S.secretSaved = !0;
 			for (let e of h) e();
 		},
 		onSecretSavedChange: (e) => {
 			h.add(e);
 		}
-	}, b = c(y), x = ve(y), S = ze(y), C = Oe(y), w = be(y), T = /* @__PURE__ */ new Map();
+	}, C = c(S), w = _e(S), T = ze(S), E = De(S), D = ye(S), O = /* @__PURE__ */ new Map();
 	for (let e of i) {
-		let t = (e.groupId || "").trim() || "other", n = T.get(t);
-		n ? n.push(e) : T.set(t, [e]);
+		let t = (e.groupId || "").trim() || "other", n = O.get(t);
+		n ? n.push(e) : O.set(t, [e]);
 	}
-	let E = [...He.filter((e) => T.has(e)), ...[...T.keys()].filter((e) => !He.includes(e))], D = [];
-	for (let e of E) {
-		let t = T.get(e) ?? [];
+	let k = [...He.filter((e) => O.has(e)), ...[...O.keys()].filter((e) => !He.includes(e))], A = [];
+	for (let e of k) {
+		let t = O.get(e) ?? [];
 		if (e === "template") {
-			D.push(S.root);
+			A.push(T.root);
 			continue;
 		}
-		let n = e === "other" ? r("group.other") : Be[e] ? r(Be[e]) : e, i = e === "other" ? r("group.other.hint") : Ve[e] ? r(Ve[e]) : void 0, a = W(y, {
+		let n = e === "other" ? r("group.other") : Be[e] ? r(Be[e]) : e, i = e === "other" ? r("group.other.hint") : Ve[e] ? r(Ve[e]) : void 0, a = G(S, {
 			id: e,
 			keys: t.map((e) => e.key),
 			title: n,
@@ -2066,15 +2100,15 @@ function qe(t) {
 		});
 		if (e === "targets") {
 			let e = a.querySelector("[data-key=\"group_ids\"]");
-			e?.parentElement && e.parentElement.insertBefore(C.root, e);
+			e?.parentElement && e.parentElement.insertBefore(E.root, e);
 		}
-		D.push(a);
+		A.push(a);
 	}
-	let O = e("div", { class: "qqbot-settings" }, d, b.root, x.root, ...D, w.root);
+	let j = e("div", { class: "qqbot-settings" }, d, C.root, w.root, ...A, D.root);
 	return {
-		root: O,
+		root: j,
 		destroy: () => {
-			y.disposed = !0, b.destroy(), x.destroy(), S.stop(), C.destroy(), w.destroy(), O.remove();
+			S.disposed = !0, C.destroy(), w.destroy(), T.stop(), E.destroy(), D.destroy(), j.remove();
 		}
 	};
 }

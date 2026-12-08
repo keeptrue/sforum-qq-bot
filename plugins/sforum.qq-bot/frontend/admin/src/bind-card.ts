@@ -192,6 +192,14 @@ export function createBindCard(ctx: AppContext): Readonly<{ root: HTMLElement, d
       }
       return
     }
+    // group_openid is scoped to the AppID, so the old bot's group IDs are
+    // meaningless to the new one. Clear them before saving, but keep a draft
+    // copy in case the host swallows the save.
+    const prevAppId = (ctx.savedValues['app_id'] ?? appId).trim()
+    const switchedBot = prevAppId !== '' && prevAppId !== nextAppId
+    const previousGroups = ctx.getValue('group_ids')
+    const clearGroups = switchedBot && previousGroups.trim() !== ''
+    if (clearGroups) ctx.setValue('group_ids', '')
     ctx.setValue('app_id', nextAppId)
     // The secret goes into the host draft only; it is never written into an
     // input value, a toast, or any status text.
@@ -204,6 +212,7 @@ export function createBindCard(ctx: AppContext): Readonly<{ root: HTMLElement, d
     const values = ctx.bridge.settings.values()
     const persisted = values['app_id'] === nextAppId && (values['app_secret'] ?? '') === ''
     if (!persisted) {
+      if (clearGroups) ctx.setValue('group_ids', previousGroups)
       phase = 'error'
       paint()
       live.textContent = ctx.t('error.saveFailed')
@@ -214,7 +223,11 @@ export function createBindCard(ctx: AppContext): Readonly<{ root: HTMLElement, d
     ctx.syncFromBridge()
     phase = 'bound'
     paint()
-    ctx.toast('success', ctx.t('bind.bound'), ctx.t('bind.boundId', { id: nextAppId }))
+    if (clearGroups) {
+      ctx.toast('success', ctx.t('bind.bound'), ctx.t('bind.groupsCleared'))
+    } else {
+      ctx.toast('success', ctx.t('bind.bound'), ctx.t('bind.boundId', { id: nextAppId }))
+    }
   }
 
   const poll = async (mine: number) => {

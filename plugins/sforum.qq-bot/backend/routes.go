@@ -293,7 +293,11 @@ func (p *plugin) routeTestPush(ctx context.Context, request *pluginwire.RouteReq
 		target := config.GroupIDs[0]
 		result, err := sender.SendGroupMessage(ctx, target, rendered.Text, config.MessageFormat)
 		if err != nil {
-			fmt.Fprintf(&report, "发送失败：%s", adminReason(err))
+			fmt.Fprintf(&report, "发送到群 %s 失败：%s", maskGroupID(target), adminReason(err))
+			// 管理员文案保持单行脱敏；原始 message / trace_id 只进日志。
+			if p.log != nil {
+				p.log.Warnf("qq-bot: 测试推送发送到群 %s 失败：%s", maskGroupID(target), err.Error())
+			}
 		} else {
 			ok = true
 			fmt.Fprintf(&report, "已发送到群 %s（message id %s…）", maskGroupID(target), messageIDPrefix(result.MessageID))
